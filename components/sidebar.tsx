@@ -3,11 +3,9 @@ import { Link } from "react-scroll";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Braces } from "lucide-react";
-import { motion } from "framer-motion";
 // import { setTimeout } from "timers/promises";
 
 export function AppSidebar() {
-  const [collapsed, setCollapsed] = useState(true);
   const [activeSection, setActiveSection] = useState("");
   const [profileSwtich, setProfileSwitch] = useState(true);
   // Function to update the active section based on scroll position
@@ -37,18 +35,8 @@ export function AppSidebar() {
     }, 4000)
   }, []);
 
-  // Framer Motion variants for collapsing/expanding
-
   return (
-    <motion.div
-      className="fixed left-0 top-0 z-30 h-full w-0 border-r border-border bg-card/90 backdrop-blur"
-      variants={{
-        expanded: { width: "10rem" },
-        collapsed: { width: "5rem" },
-      }}
-      animate={collapsed ? "collapsed" : "expanded"}
-      transition={{ duration: 0.6 }}
-    >
+    <div className="fixed left-0 top-0 z-30 h-full w-20 border-r border-border bg-card/90 backdrop-blur">
       {/* Toggle Button */}
     <Link
       to="home"
@@ -96,6 +84,6 @@ export function AppSidebar() {
     </div>
   ))}
 </nav>
-    </motion.div>
+    </div>
   );
 }
