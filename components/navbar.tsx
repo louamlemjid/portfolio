@@ -7,7 +7,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className={`fixed z-20 top-1/2 right-0 transform -translate-y-1/2 transition-all duration-300 ${isOpen ? "w-16" : "w-10 "} bg-background/90 backdrop-blur-lg shadow-lg rounded-l-lg p-2`}>
+    <div className={`fixed z-20 top-1/2 right-0 transform -translate-y-1/2 transition-all duration-300 ${isOpen ? "w-16" : "w-10 "} border border-r-0 border-border bg-card/90 backdrop-blur-lg shadow-lg rounded-l-xl p-2`}>
       <div className="flex flex-col items-center space-y-4">
         {/* Collapse Button */}
         <Button variant="link" size="icon" onClick={() => setIsOpen(!isOpen)}>
@@ -42,7 +42,7 @@ export function Navbar() {
                 <Mail className="h-5 w-5" />
               </Button>
             </Link>
-            <Link href="tel:+21650144403">
+            <Link href="tel:+4915511063578">
               <Button variant="ghost" size="icon">
                 <Phone className="h-5 w-5" />
               </Button>

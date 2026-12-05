@@ -26,8 +26,8 @@ export default function Home() {
           <div>
             <Welcome />
             <About />
-            <Projects />
             <Experience />
+            <Projects />
             <Contact />
           </div>
         </div>

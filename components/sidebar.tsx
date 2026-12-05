@@ -41,7 +41,7 @@ export function AppSidebar() {
 
   return (
     <motion.div
-      className="fixed left-0 top-0 h-full bg-primary/70 w-0"
+      className="fixed left-0 top-0 z-30 h-full w-0 border-r border-border bg-card/90 backdrop-blur"
       variants={{
         expanded: { width: "10rem" },
         collapsed: { width: "5rem" },
@@ -57,22 +57,14 @@ export function AppSidebar() {
       offset={0} // Adjust offset based on header height
       className=""
     >
-      <div className={`cursor-pointer p-4 flex items-center ${activeSection === "home" ? "bg-third" : ""}`}>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: 0.8,
-            delay: 0.5,
-            ease: [0, 0.71, 0.2, 1.01],
-          }}
-        >
+      <div className={`cursor-pointer p-4 flex items-center ${activeSection === "home" ? "bg-primary/15" : ""}`}>
+        <div className="animate-fade-in">
           <img
             src={profileSwtich ? "/profile.png" : "/profile.gif"}
             alt="Logo"
             className="w-10 h-10 rounded-full"
           />
-        </motion.div>
+        </div>
       </div>
     </Link>
 
@@ -80,20 +72,14 @@ export function AppSidebar() {
       <nav className="flex flex-col mt-8 pb-10 gap-20 md:gap-10 items-center">
   {[
     { name: "About", id: "about" },
-    { name: "Projects", id: "projects" },
     { name: "Exp .", id: "experiences" },
+    { name: "Projects", id: "projects" },
     { name: "Contact", id: "contact" },
   ].map((item, index) => (
-    <motion.div
+    <div
       key={item.id}
-      className="group flex items-center px-4 py-2 rounded-md cursor-pointer"
-      variants={{
-        hidden: { opacity: 0, x: -20 },
-        visible: { opacity: 1, x: 0 },
-      }}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay: index * 0.1 }}
+      className="group flex items-center px-4 py-2 rounded-md cursor-pointer animate-fade-in"
+      style={{ animationDelay: `${index * 100}ms` }}
     >
       <Link
         to={item.id}
@@ -101,13 +87,13 @@ export function AppSidebar() {
         duration={1500} // Adjust the duration for smoothness
         offset={30} // Adjust this based on your layout
         className={`text-xs md:text-sm font-bold transform rotate-90 
-          whitespace-nowrap hover:border-t-2 border-t px-6 py-8 ${
-            activeSection === item.id ? "bg-third border-t-2 border-t" : ""
+          whitespace-nowrap hover:border-t-2 border-t border-border px-6 py-8 transition-colors ${
+            activeSection === item.id ? "text-primary border-t-2 border-primary" : "text-muted-foreground hover:text-foreground"
           }`}
       >
         {item.name}
       </Link>
-    </motion.div>
+    </div>
   ))}
 </nav>
     </motion.div>

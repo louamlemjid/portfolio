@@ -1,26 +1,27 @@
 // app/layout.tsx
 export const metadata = {
-  title: "Louam Lemjid - Fullstack Engineer",
+  title: "Louam Lemjid - ML Engineer | AI Models in Production",
   description:
-    "Welcome to the official website of Louam Lemjid, a Fullstack engineer specializing in web, mobile, and IoT development.",
+    "Louam Lemjid builds AI models that solve real problems and ships them to production: data, model, web app and Kubernetes deployment.",
   keywords: [
     "Louam Lemjid",
-    "Fullstack Engineer",
-    "Web Development",
-    "IoT",
-    "React",
-    "Node.js",
+    "Machine Learning Engineer",
+    "MLOps",
+    "Computer Vision",
+    "Kubernetes",
+    "OpenShift",
+    "PyTorch",
+    "Full Stack",
     "Next.js",
-    "Electron.js",
   ],
   authors: [{ name: "Louam Lemjid" }],
   verification: {
     google: '4rVBEIEauBbk_S-bDqsPZtXcw2UAfoWMuvuMm3R8LLM'
   },
   openGraph: {
-    title: "Louam Lemjid - Fullstack Engineer",
+    title: "Louam Lemjid - ML Engineer | AI Models in Production",
     description:
-      "Explore the work of Louam Lemjid, an expert in web, mobile, and IoT development.",
+      "ML engineer building AI models end to end: from raw data to production on Kubernetes.",
     url: "https://louam-lemjid.vercel.app", // 👉 replace with your real domain
     siteName: "Louam Lemjid",
     images: [
@@ -43,7 +44,7 @@ export const metadata = {
       "@context": "https://schema.org",
       "@type": "Person",
       name: "Louam Lemjid",
-      jobTitle: "Fullstack Engineer",
+      jobTitle: "Machine Learning Engineer",
       url: "https://yourdomain.com", // 👉 replace with real domain
       sameAs: [
         "https://www.linkedin.com/in/louam-lemjid-466435206/",
@@ -56,7 +57,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
